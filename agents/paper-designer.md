@@ -70,6 +70,21 @@ Hard rules. Each carries the reason it exists.
    off-system: the Theme panel shows a raw number and changing the token changes nothing.
    `fontSize` always travels with its paired `-line` token, following `TOKEN_PREFIX`.
    Hierarchy comes from size and colour, never weight.
+6b. **Use the tokens that exist. Never invent a parallel set.** Before creating any token,
+   `get_tokens` on the current file, and read the token set of the source file if you are
+   cloning from one. If a value already has a token, bind to it under its existing name, even
+   when you would have named it differently. Creating `--color-surface-1` next to an existing
+   `--color-background-raised` produces two names for one decision, and the file silently
+   splits in two.
+
+   Only create a token when the value genuinely has no home in the set, and when you do, say
+   so explicitly in the final report with the reason. If a whole class of surface is missing
+   (a dark scale in a light-first library), that is the user's call, not yours: list it and
+   ask.
+
+   This rule exists because a session created a fresh set in a new file while the real set
+   already lived in the source file it was copying from. Everything looked correct and nothing
+   was connected.
 7. **Off-system weight is a defect, not a finding.** Any weight other than `TYPE_WEIGHT` on
    the base family gets fixed on sight, in the same pass, without asking. Do not report it as
    "pending a decision": there is no decision to make, the library defines the weight. Sweep
