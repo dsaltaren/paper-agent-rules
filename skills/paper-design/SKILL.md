@@ -10,10 +10,21 @@ clone of it, never from an empty file: an empty file means redrawing pieces that
 and redrawn pieces drift.
 
 Read `paper.config.md` first (project root, then `~/.claude/`). This skill uses `MASTER_FILE`,
-`THEMES`, `SCREEN_SIZES`, `FILE_PAGES` and `CODE_REPO`.
+`SOURCE_OF_TRUTH`, `THEMES`, `SCREEN_SIZES`, `FILE_PAGES` and `CODE_REPO`.
 
 **No `MASTER_FILE`?** Ask which existing file to start from. If there is none, say so, create a
 new file, run `paper-tokens`, and skip the clone steps.
+
+## What a master needs
+
+- **Reference screens** of the real product, grouped by section, in every theme you support.
+- **Components built from the code**, each linked to the code component it represents. The screens
+  are assembled from instances of them, not from loose layers.
+- **Tokens** that match `SOURCE_OF_TRUTH`.
+- **Named maintainers.** Everyone else works in clones and reports what is wrong or missing.
+
+If the user's master lacks some of this, work with what it has and say what is missing. Do not
+build it into the master from here.
 
 ## 1. Never write to the master
 
@@ -71,6 +82,14 @@ rest. Never delete anything you did not create, and never delete components or t
 
 Once a direction is chosen and only repetition is left (applying it to more screens, more themes),
 hand a closed brief to `paper-hands`.
+
+## 6. From the design to code
+
+When the user asks for the chosen design in code:
+
+- Read the artboard with `export_jsx` and `get_computed_styles`, never from a screenshot.
+- Reuse the code component each instance is linked to, after checking that it supports the design.
+- Use the codebase's own tokens and conventions, not the raw pixels and hex values Paper reports.
 
 ## Report
 
