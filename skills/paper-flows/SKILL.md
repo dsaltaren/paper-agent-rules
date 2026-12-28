@@ -5,6 +5,8 @@ description: Document a user flow inside a Paper file, as a flow document (use c
 
 # Flow documentation in Paper
 
+![How it works: agree on the steps in chat, write the flow document, place the real screens, then connect them with arrows and notes](../../images/how-paper-flows-works.png)
+
 A flow document answers one question: what path does the user take, and where does the design
 decide something.
 

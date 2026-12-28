@@ -5,6 +5,8 @@ description: Design a new screen, or a variation of an existing one, in Paper, s
 
 # Design a screen from the master
 
+![How it works: clone the master, study the closest screen, design on a duplicate, choose a variation, build it in code](../../images/how-paper-design-works.png)
+
 A master file holds your reference screens, components and tokens. A new design starts from a
 clone of it, never from an empty file: an empty file means redrawing pieces that already exist,
 and redrawn pieces drift.

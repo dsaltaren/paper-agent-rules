@@ -5,6 +5,8 @@ description: Write design-system documentation inside a Paper file, in three lev
 
 # Design-system documentation in Paper
 
+![How it works: each entry has a number and name, live specimens, every state drawn and labeled, and rules that can be checked](../../images/how-paper-docs-works.png)
+
 Read `paper.config.md` first (project root, then `~/.claude/`). This skill uses `COMPONENT_SPEC`,
 `DOC_STYLE`, `FILE_LANGUAGE` and `COPY_STYLE`.
 
