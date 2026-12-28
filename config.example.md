@@ -1,114 +1,153 @@
-# Configuration example
+# Paper config
 
-The agent has four settings. Everything else in it is method that works anywhere.
-This file shows a filled-in example and explains why each one exists.
+Everything specific to your design system goes here. The agents and skills are method, and read
+this file at the start of each session.
 
-## The four settings
+**To use it:** copy this file to `paper.config.md` in your project root, or to
+`~/.claude/paper.config.md` to use it everywhere. The project copy wins. Then replace the example
+values, which describe a made-up product.
+
+Leave a setting empty to turn off the rules that depend on it. If your project is public, check
+that you want its file ids and links in the repo before committing your copy.
+
+## Core settings
 
 ```
-ICON_SET         Lucide
-TYPE_WEIGHT      400
-SOURCE_OF_TRUTH  the Figma library
-TOKEN_PREFIX     --color-  --text-  --leading-  --radius-  --space-
+ICON_SET          Lucide
+BANNED_ICONS      sparkles, wand
+TYPE_WEIGHT       400
+SOURCE_OF_TRUTH   src/styles/tokens.css, on main
+TOKEN_PREFIX      --color-  --text-  --leading-  --font-  --radius-  --spacing-
+LINE_HEIGHT_PAIR  --text-<name>  →  --leading-<name>
+SPACING_GRID      4px
 ```
 
-### `ICON_SET`
+| Setting | What it controls |
+|---|---|
+| `ICON_SET` | The one icon library. Paths are never drawn from memory. |
+| `BANNED_ICONS` | Icons you do not want even if the library has them. The example bans the usual "AI" glyphs, which say nothing about what a button does. |
+| `TYPE_WEIGHT` | The weight or weights allowed on the base family. |
+| `SOURCE_OF_TRUTH` | Where token values are edited: a file in a repo, or a design library. Paper consumes them. |
+| `TOKEN_PREFIX` | Your naming convention. |
+| `LINE_HEIGHT_PAIR` | How a size token finds its line height. |
+| `SPACING_GRID` | The base step for spacing. |
 
-One icon library, named explicitly. The rule that depends on it is not "use nice icons",
-it is **never draw a path from memory**.
+## Your files and sources
 
-An invented `<path d="...">` has the right silhouette and the wrong geometry. It passes a
-glance and fails at 2x, on a large screen, or next to a real icon from the set. This
-happened twice in the source project before the rule was written.
+```
+MASTER_FILE       <name>, <file id from its Paper URL>
+CODE_REPO         <path or URL>, components in src/components
+COMPONENT_SPEC    docs/components/<component>.md
+TRACKER           <issue tracker and project>
+```
 
-The reliable move is to clone an icon node already present in the file with
-`x-paper-clone`, or paste the exact markup from the library. If you cannot get the true
-source, ask instead of approximating.
+| Setting | What it controls | If empty |
+|---|---|---|
+| `MASTER_FILE` | The Paper file new designs are cloned from. Never written to. | `paper-design` asks what to start from. |
+| `CODE_REPO` | The code that settles which token an element uses. | Audits settle against `SOURCE_OF_TRUTH`. |
+| `COMPONENT_SPEC` | Where each component's rules are written. | The Paper file is the only spec. |
+| `TRACKER` | Where flow steps and gaps can point to. | Steps cite the file or the brief. |
 
-### `TYPE_WEIGHT`
+## Output
 
-The single weight allowed on the base family. If your system uses several, replace the
-constraint with your own and **keep the sweep**: the value of the rule is the explicit
-check with `find_nodes` on `fontWeight`, not the number.
+```
+THEMES            light, dark (light first)
+SCREEN_SIZES      desktop 1440x900, mobile 390x844
+FILE_LANGUAGE     English
+COPY_STYLE        sentence case
+FILE_PAGES        Cover, References, Exploration, Flows, Handoff, Playground
+```
 
-Why it is a hard rule and not a preference: hierarchy built with weight collapses the
-moment someone uses a family that renders weights differently. Hierarchy built with size
-and colour survives.
+`FILE_PAGES` is the page list for a new design file, in order. A useful split is: approved screens
+only in Handoff, loose tests only in Playground, so nobody builds from an experiment.
 
-### `SOURCE_OF_TRUTH`
+### `DOC_STYLE`
 
-Where token *values* are edited. Paper consumes tokens; it never patches them.
+Colours and sizes for documentation prose, notes and wires. Kept apart from product tokens on
+purpose: documentation should not reflow when the product's type scale changes.
 
-If someone changes `--color-accent` inside Paper to fix one screen, the design file and
-the library disagree, and the next person to sync overwrites the fix without knowing it
-existed. Change it at the source, let it flow.
+| Role | On a light canvas | On a dark canvas |
+|---|---|---|
+| Note and card surface | `#F7F7F7` | `#2A2A2A` |
+| Card border | `#D6D6D6` | `#4A4A4A` |
+| Prose | `#222222` | `#F2F2F2` |
+| Captions | `#666666` | `#A8A8A8` |
+| Wires | `#999999` | `#999999` |
 
-### `TOKEN_PREFIX`
+Prose 14px on 22px, captions 12px on 16px.
 
-Your naming convention, so the agent can pair a size token with its line-height partner.
+## Why these settings exist
 
-**This pairing is the part people skip and regret.** A bound `fontSize` next to a literal
-`lineHeight` looks correct in the file and is broken in the system: change the type scale
-and the leading stays put, so every text block drifts.
+### Never draw an icon from memory
 
-Name them as pairs from the start:
+An invented `<path d="...">` has the right silhouette and the wrong geometry. It passes a glance
+and fails at 2x or next to a real icon. Duplicate an icon already in the file, or paste the exact
+markup from the library.
+
+### Weight is a sweep, not a number
+
+If your system uses several weights, list them. The value of the rule is the explicit check with
+`find_nodes` on `fontWeight`, not the 400.
+
+### Values are edited at the source
+
+If someone changes `--color-accent` inside Paper to fix one screen, the file and the library
+disagree, and the next sync overwrites the fix without anyone knowing it existed.
+
+### Size and line height travel together
+
+This is the part people skip and regret. A bound `fontSize` next to a literal `lineHeight` looks
+correct and is broken: change the scale and the leading stays put.
 
 ```
 --text-body        14px      →  --leading-body        20px
---text-heading-md  24px      →  --leading-heading-md  32px
---text-display     64px      →  --leading-display     64px
+--text-heading     24px      →  --leading-heading     32px
+--text-display     48px      →  --leading-display     52px
 ```
 
-The agent checks this before reporting a styling pass complete.
+## A small token set
 
-## A worked example: a small token set
-
-This is the shape of a set that covers a product UI without inventing tokens nobody uses.
-Adapt the values; keep the roles.
+The shape of a set that covers a product UI. This is an example of what `SOURCE_OF_TRUTH` could
+hold, not something the agents read from here. Change the values, keep the roles.
 
 ```
-# Text colour, by role, not by value
---color-high            #FFFFFF     primary text on dark
---color-mid             #A3A3A3     secondary text on dark
---color-low             #737373     labels, tertiary
---color-inverse         #171717     primary text on light
+# Text, by role
+--color-text-high         #1A1A1A     primary
+--color-text-mid          #666666     secondary
+--color-text-low          #999999     tertiary
+--color-text-inverse      #FFFFFF     on dark surfaces
 
-# Surfaces, named by what they are, not by their lightness
---color-background-browse   #212121   browsing ground
---color-background-raised   #2C2C2C   cards, inactive tabs
---color-background-canvas   #FFFFFF   working surfaces
---color-background-tray     #E5E5E5   trays, secondary buttons
+# Surfaces, named by what they are
+--color-surface-page      #FFFFFF
+--color-surface-panel     #F7F7F7
+--color-surface-raised    #FFFFFF
+--color-surface-field     #EEEEEE
 
 # Borders
---color-border-chrome   #D4D4D4     header borders, outlines
---color-border-hairline #F0F0F0     internal section borders
+--color-border-strong     #CCCCCC
+--color-border-subtle     #E6E6E6
 
-# One accent that carries meaning, used sparingly
---color-send            #3A7DFF     the only blue in the product
+# One accent that carries meaning
+--color-accent            #2E7D5B
 
 # Type, always in pairs
---text-meta      12px   →  --leading-meta      16px
---text-ui        13px   →  --leading-ui        18px
+--text-caption   12px   →  --leading-caption   16px
 --text-body      14px   →  --leading-body      20px
---text-heading   32px   →  --leading-heading   40px
+--text-heading   24px   →  --leading-heading   32px
 
 --font-weight-regular   400
 
 # Radius and spacing
---radius-md      8px     everything interactive
---radius-lg     12px     containers and trays
---space-1        4px
---space-2        8px
---space-3       12px
+--radius-md      8px
+--radius-lg     12px
+--spacing-1      4px
+--spacing-2      8px
+--spacing-3     12px
 ```
 
-Two things worth copying regardless of your values:
+**Name by role, not by value.** "Everything at 16px" is not a role. A find-and-replace across a
+size produces a file that validates and reads wrong.
 
-**Name by role, not by value bucket.** "Everything at 16px" is not a role. Nav labels, body
-copy and a card subtitle can share a size and still want different treatment. Group nodes by
-what they *are*, then bind. A find-and-replace across a size bucket produces a file that
-validates and reads wrong.
-
-**Give the chrome greys real tokens.** In the source project, the greys used for trays,
-hairlines and borders were left as literals because "they are just chrome". Every one of them
-had to be found and rebound later, across files. If a value appears twice, it is a token.
+**Give the quiet greys real tokens.** Trays, hairlines and borders get left as literals because
+they are "just chrome", and then have to be found and rebound one by one. If a value appears
+twice, it is a token.

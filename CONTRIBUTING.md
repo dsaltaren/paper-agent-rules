@@ -1,7 +1,7 @@
 # Contributing
 
-The valuable part of this repo is not the agent. It is that every rule carries the failure
-that caused it.
+The valuable part of this repo is not the agents. It is that the rules carry the failure that
+caused them.
 
 ## The format
 
@@ -10,8 +10,8 @@ Submit rules as **the rule plus the scar**:
 ```
 Rule:    Never freehand an icon path from memory.
 Because: Two invented glyphs shipped. They have the right silhouette and the
-         wrong geometry — fine at a glance, visibly wrong at 2x.
-Fix:     Clone the icon node already in the file, or paste the real markup.
+         wrong geometry: fine at a glance, visibly wrong at 2x.
+Fix:     Duplicate the icon node already in the file, or paste the real markup.
 ```
 
 A rule without its reason gets ignored the first time following it is inconvenient. A rule
@@ -37,21 +37,18 @@ preferences belong in your own copy, not in the shared method.
 
 ## Configuration versus method
 
-Before proposing a rule, check whether it is actually one of the four settings:
+Before proposing a rule, check whether it is really a setting. If the answer differs from one
+design system to another (which icons, which weights, where tokens live, how pages are named), it
+belongs in [`config.example.md`](config.example.md), and the rule should refer to the setting by
+name.
 
-| Setting | If your answer differs, it is config, not a rule |
-|---|---|
-| `ICON_SET` | Which icon library |
-| `TYPE_WEIGHT` | Which weights are allowed |
-| `SOURCE_OF_TRUTH` | Where token values live |
-| `TOKEN_PREFIX` | Your naming convention |
-
-If a rule in the agent assumes something that should be configurable, that is a bug worth
+If a rule assumes something that should be configurable, that is a bug worth
 reporting. I have probably baked in an assumption from my own system without noticing.
 
 ## Practical notes
 
 - One rule per PR keeps the discussion useful.
-- Editing `agents/paper-designer.md` directly is fine.
+- Edit the agent or skill directly. If a rule appears in both agents, change both: each one has to
+  work on its own.
 - No need to match my writing style, but keep the reason concrete. "It is cleaner" is not a
   reason. "It broke and here is how" is.

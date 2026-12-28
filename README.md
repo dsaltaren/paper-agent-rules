@@ -1,14 +1,26 @@
 # paper-agent-rules
 
-A Claude Code agent that designs in [Paper](https://app.paper.design), and the rules behind it.
+Claude Code agents and skills for designing in [Paper](https://app.paper.design) with your own
+design system, and the rules behind them.
 
-It reads a design file, builds and edits screens, binds values to tokens, audits for drift, and
-refuses to do the specific things that have broken files before.
+They read a design file, build and edit screens, bind values to tokens, document components and
+flows, audit for drift, and refuse to do the specific things that have broken files before.
 
-**Every rule in it exists because a mistake cost a broken file or a lost afternoon.** That is
-the actual point of this repo. The agent is a delivery mechanism for the rules.
+**Most of the rules exist because a mistake cost a broken file or a lost afternoon.** That is
+the actual point of this repo. The agents are a delivery mechanism for the rules.
 
 ---
+
+## What is in it
+
+| Piece | What it does |
+|---|---|
+| [`paper-designer`](agents/paper-designer.md) | Agent. Designs, prototypes and audits. Makes the decisions. |
+| [`paper-hands`](agents/paper-hands.md) | Agent. Applies changes that are already decided, on a cheaper model. |
+| [`paper-design`](skills/paper-design/SKILL.md) | Skill. Starts a new screen from a clone of your master file. |
+| [`paper-tokens`](skills/paper-tokens/SKILL.md) | Skill. Creates your tokens in a file and binds values to them. |
+| [`paper-docs`](skills/paper-docs/SKILL.md) | Skill. Documents tokens, components and patterns with live specimens. |
+| [`paper-flows`](skills/paper-flows/SKILL.md) | Skill. Documents a user flow beside its real screens. |
 
 ## Install
 
@@ -16,29 +28,49 @@ Requires [Claude Code](https://claude.com/claude-code) and the Paper MCP server.
 
 ```bash
 git clone https://github.com/dsaltaren/paper-agent-rules
-cp paper-agent-rules/agents/paper-designer.md ~/.claude/agents/
+cd paper-agent-rules
+mkdir -p ~/.claude/agents ~/.claude/skills
+cp -i agents/*.md ~/.claude/agents/
+cp -Ri skills/* ~/.claude/skills/
+cp -i config.example.md ~/.claude/paper.config.md
 ```
 
-Open the file and fill in four settings at the top:
+`-i` asks before replacing anything you already have with the same name.
 
-| Setting | What it controls |
-|---|---|
-| `ICON_SET` | Your icon library. The rule is never to draw paths by hand. |
-| `TYPE_WEIGHT` | The weight allowed on the base family. |
-| `SOURCE_OF_TRUTH` | Where token values are edited (Paper consumes, never patches). |
-| `TOKEN_PREFIX` | Your naming convention, so sizes pair with line heights. |
+Then edit `~/.claude/paper.config.md`. The example describes a made-up product, so replace its
+values with yours: icon library, type weights, where your tokens live, your master file. To use
+different settings in one project, put a `paper.config.md` in its root. Each setting is explained in
+[`config.example.md`](config.example.md).
 
-Everything else is method and works as-is. [`config.example.md`](config.example.md) has a
-filled-in set and the reasoning behind the token pairing convention.
+Say "paper designer", share an `app.paper.design` URL, or ask for what you need: "set up tokens",
+"document this flow", "variations of the settings screen".
 
-Invoke it with "paper designer", by sharing an `app.paper.design` URL, or let it trigger when
-you work in a Paper file.
+**Updating from the first version?** The four settings used to live at the top of
+`paper-designer.md`. Move your values to `paper.config.md` before replacing the agent.
+`TOKEN_PREFIX` no longer covers line heights: that is `LINE_HEIGHT_PAIR`.
+
+---
+
+## Decide, then execute
+
+Designing a screen takes judgement. Applying a decided change to forty nodes does not. So there are
+two agents:
+
+- **`paper-designer`** chooses: layout, hierarchy, which token, what is a defect.
+- **`paper-hands`** applies: exact nodes, exact values, no opinions. If a value is missing it stops
+  and asks.
+
+**What separates them is a closed brief:** 5 to 10 lines someone could execute without asking
+anything. If you cannot write it without still deciding, it is not ready to hand off.
+
+The split also keeps context small. The executor's screenshots stay in its own session, and only the
+result comes back.
 
 ---
 
 ## The rules
 
-Each one is here because of something specific that went wrong.
+Most are here because of something specific that went wrong.
 
 ### Never draw an icon path from memory
 
@@ -46,7 +78,7 @@ Invented glyphs shipped twice. A path written from memory has the right silhouet
 wrong geometry: the curve is off, the stroke does not align to the grid. Fine at a glance,
 visibly wrong at 2x or next to a real icon.
 
-Clone the icon node already in the file, or paste the real markup. If you cannot get the true
+Duplicate the icon node already in the file, or paste the real markup. If you cannot get the true
 source, ask instead of approximating.
 
 ### `update_styles` overwrites siblings you did not name
@@ -63,9 +95,9 @@ surviving a session untouched is a success metric, not a nicety.
 
 ### Verify `artboardId` before batch edits
 
-Node id prefixes do not track artboard membership, and scoping by parent is unreliable. Sample
-with `get_node_info` before applying to many nodes, or you will edit the wrong screen with
-complete confidence. I have done this.
+Node id prefixes do not track artboard membership. Read the `artboardId` that `find_nodes`
+returns before applying to many nodes, or you will edit the wrong screen with complete
+confidence. I have done this.
 
 ### Use the tokens that exist, never invent a parallel set
 
@@ -119,6 +151,25 @@ Pictures are for judgement a number cannot give you: composition, hierarchy, leg
 I measured this across 853 sessions and got it wrong twice before landing on the rule.
 The numbers and the wrong turns are in [`MEASURING.md`](MEASURING.md).
 
+### Review markers stay outside the screen
+
+Invented copy or data needs a flag, but a "Review" pill drawn inside a screen reads as UI, and
+people take it for a bug or a real tag. It goes in a note beside the artboard.
+
+This one was broken five times. If you brief another agent, say where the marker goes.
+
+### Bind every stop of a gradient
+
+Paper has no gradient token type, so a gradient is bound through its stops. The usual failure is
+binding the one that matches a token and leaving the others raw. It looks right and is only partly
+connected.
+
+### Read the source, not a copy of it
+
+A token table saved inside a skill is a cache, and caches drift: mine shipped with a gradient stop
+missing. Read the values from where they are edited, every
+time, and say so when you cannot.
+
 ### Copy is a label plus a fact
 
 UI copy names the thing and says what it does. Cut every clause after a comma that adds no
@@ -127,7 +178,7 @@ information. Headings are the action the user is taking, not a slogan about the 
 The trap is over-cutting: trimming the tail is right, deleting the whole explanation leaves
 bare labels that teach nothing.
 
-Full list with the reasoning in [`agents/paper-designer.md`](agents/paper-designer.md).
+The full list, with the reasoning, is in [`agents/paper-designer.md`](agents/paper-designer.md).
 
 ---
 
@@ -140,7 +191,7 @@ Genuine questions:
 
 1. **Does the single-weight rule survive a system with several weights?** My hierarchy rule
    leans on size and colour because the library defines one weight. I do not know whether the
-   underlying idea — that weight is a fragile hierarchy tool — holds elsewhere.
+   underlying idea, that weight is a fragile hierarchy tool, holds elsewhere.
 
 2. **Has anyone found a way to verify layout without images?** Computed styles cover values.
    Composition and legibility still need eyes, and eyes are expensive. This feels unsolved
@@ -169,7 +220,7 @@ attached survives. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## About
 
-I design [MITO](https://mito.ai), an AI video tool. These rules come from building its design
-system in Paper — which is also why they are opinionated in the places they are.
+These rules come from building one product's design system in Paper, which is also why they are
+opinionated in the places they are.
 
 MIT licensed. Use it, fork it, tell me what broke.
