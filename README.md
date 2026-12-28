@@ -17,41 +17,71 @@ the actual point of this repo. The agents are a delivery mechanism for the rules
 
 Six pieces, each with its own diagram. Select one to open its page.
 
+<br>
+
 <table>
 <tr>
 <td width="50%" valign="top">
+<br>
 <a href="agents/paper-designer.md"><img src="images/how-paper-designer-works.png" alt="How paper-designer works"></a>
-<br><strong><a href="agents/paper-designer.md">paper-designer</a></strong> · Agent<br>
+<br><br>
+<strong><a href="agents/paper-designer.md">paper-designer</a></strong> · Agent<br>
 Designs, prototypes and audits. Fixes what the system answers, and leaves the rest for you to decide.
+<br><br>
 </td>
 <td width="50%" valign="top">
+<br>
 <a href="agents/paper-hands.md"><img src="images/how-paper-hands-works.png" alt="How paper-hands works"></a>
-<br><strong><a href="agents/paper-hands.md">paper-hands</a></strong> · Agent<br>
+<br><br>
+<strong><a href="agents/paper-hands.md">paper-hands</a></strong> · Agent<br>
 Applies changes that are already decided, on a cheaper model. If a value is missing, it stops.
+<br><br>
 </td>
 </tr>
+</table>
+
+<br>
+
+<table>
 <tr>
 <td width="50%" valign="top">
+<br>
 <a href="skills/paper-design/SKILL.md"><img src="images/how-paper-design-works.png" alt="How paper-design works"></a>
-<br><strong><a href="skills/paper-design/SKILL.md">paper-design</a></strong> · Skill<br>
+<br><br>
+<strong><a href="skills/paper-design/SKILL.md">paper-design</a></strong> · Skill<br>
 Starts a new screen from a clone of your master file, and takes it to code.
+<br><br>
 </td>
 <td width="50%" valign="top">
+<br>
 <a href="skills/paper-tokens/SKILL.md"><img src="images/how-paper-tokens-works.png" alt="How paper-tokens works"></a>
-<br><strong><a href="skills/paper-tokens/SKILL.md">paper-tokens</a></strong> · Skill<br>
+<br><br>
+<strong><a href="skills/paper-tokens/SKILL.md">paper-tokens</a></strong> · Skill<br>
 Compares your tokens with the file, creates the missing ones and binds values to them.
+<br><br>
 </td>
 </tr>
+</table>
+
+<br>
+
+<table>
 <tr>
 <td width="50%" valign="top">
+<br>
 <a href="skills/paper-docs/SKILL.md"><img src="images/how-paper-docs-works.png" alt="How paper-docs works"></a>
-<br><strong><a href="skills/paper-docs/SKILL.md">paper-docs</a></strong> · Skill<br>
+<br><br>
+<strong><a href="skills/paper-docs/SKILL.md">paper-docs</a></strong> · Skill<br>
 Documents tokens, components and patterns with live specimens.
+<br><br>
 </td>
 <td width="50%" valign="top">
+<br>
 <a href="skills/paper-flows/SKILL.md"><img src="images/how-paper-flows-works.png" alt="How paper-flows works"></a>
-<br><strong><a href="skills/paper-flows/SKILL.md">paper-flows</a></strong> · Skill<br>
+<br><br>
+<strong><a href="skills/paper-flows/SKILL.md">paper-flows</a></strong> · Skill<br>
 Documents a user flow beside its real screens.
+<br><br>
 </td>
 </tr>
 </table>
