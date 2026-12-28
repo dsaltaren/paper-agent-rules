@@ -13,6 +13,8 @@ the actual point of this repo. The agents are a delivery mechanism for the rules
 
 ## What is in it
 
+![Three stacked layers: two agents, four skills, and your config at the base](images/01-whole-set.png)
+
 | Piece | What it does |
 |---|---|
 | [`paper-designer`](agents/paper-designer.md) | Agent. Designs, prototypes and audits. Makes the decisions. |
@@ -53,6 +55,8 @@ Say "paper designer", share an `app.paper.design` URL, or ask for what you need:
 
 ## Decide, then execute
 
+![paper-designer passes a five-line brief to paper-hands, which applies it to twelve cards](images/05-decide-and-apply.png)
+
 Designing a screen takes judgement. Applying a decided change to forty nodes does not. So there are
 two agents:
 
@@ -74,6 +78,8 @@ Most are here because of something specific that went wrong.
 
 ### Never draw an icon path from memory
 
+![A library bell icon, one redrawn from memory, and both overlaid to show the difference](images/04-real-or-remembered.png)
+
 Invented glyphs shipped twice. A path written from memory has the right silhouette and the
 wrong geometry: the curve is off, the stroke does not align to the grid. Fine at a glance,
 visibly wrong at 2x or next to a real icon.
@@ -90,6 +96,8 @@ Read the node first. Carry every property you are not deliberately changing.
 
 ### Never modify originals
 
+![A master file and three copies: a new layout, an empty state and a dark theme](images/02-clone-the-master.png)
+
 Duplicate first, edit the copy, and only touch ids from the duplication map. Originals
 surviving a session untouched is a success metric, not a nicety.
 
@@ -100,6 +108,8 @@ returns before applying to many nodes, or you will edit the wrong screen with co
 confidence. I have done this.
 
 ### Use the tokens that exist, never invent a parallel set
+
+![Two identical cards. After the radius token changes, the bound card follows and the typed one does not](images/03-bound-or-typed.png)
 
 Read the token set before creating anything. If a value already has a token, bind to it under
 its existing name, even if you would have named it differently.
@@ -134,6 +144,8 @@ reloading, not a fourth attempt. One manual step beats three automatic retries.
 
 ### Capture the smallest node that answers the question
 
+![Average size of a full artboard, a section, a card and the computed styles](images/06-what-a-look-costs.png)
+
 Screenshots are the single largest cost in a Paper session, and the expensive part is not how
 many you take, it is how big the thing you capture is.
 
@@ -152,6 +164,8 @@ I measured this across 853 sessions and got it wrong twice before landing on the
 The numbers and the wrong turns are in [`MEASURING.md`](MEASURING.md).
 
 ### Review markers stay outside the screen
+
+![A flow document beside three screens, with a notes strip under each and one gap marked](images/07-flow-on-the-canvas.png)
 
 Invented copy or data needs a flag, but a "Review" pill drawn inside a screen reads as UI, and
 people take it for a bug or a real tag. It goes in a note beside the artboard.
