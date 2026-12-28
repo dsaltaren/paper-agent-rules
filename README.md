@@ -223,4 +223,7 @@ attached survives. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 These rules come from building one product's design system in Paper, which is also why they are
 opinionated in the places they are.
 
+I direct the design work behind them, and Jona Flores, a designer on my team, and I built this way
+of working together.
+
 MIT licensed. Use it, fork it, tell me what broke.
