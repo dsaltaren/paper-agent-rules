@@ -15,14 +15,46 @@ the actual point of this repo. The agents are a delivery mechanism for the rules
 
 ![Three stacked layers: two agents, four skills, and your config at the base](images/01-whole-set.png)
 
-| Piece | What it does |
-|---|---|
-| [`paper-designer`](agents/paper-designer.md) | Agent. Designs, prototypes and audits. Makes the decisions. |
-| [`paper-hands`](agents/paper-hands.md) | Agent. Applies changes that are already decided, on a cheaper model. |
-| [`paper-design`](skills/paper-design/SKILL.md) | Skill. Starts a new screen from a clone of your master file. |
-| [`paper-tokens`](skills/paper-tokens/SKILL.md) | Skill. Creates your tokens in a file and binds values to them. |
-| [`paper-docs`](skills/paper-docs/SKILL.md) | Skill. Documents tokens, components and patterns with live specimens. |
-| [`paper-flows`](skills/paper-flows/SKILL.md) | Skill. Documents a user flow beside its real screens. |
+Six pieces, each with its own diagram. Select one to open its page.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="agents/paper-designer.md"><img src="images/how-paper-designer-works.png" alt="How paper-designer works"></a>
+<br><strong><a href="agents/paper-designer.md">paper-designer</a></strong> · Agent<br>
+Designs, prototypes and audits. Fixes what the system answers, and leaves the rest for you to decide.
+</td>
+<td width="50%" valign="top">
+<a href="agents/paper-hands.md"><img src="images/how-paper-hands-works.png" alt="How paper-hands works"></a>
+<br><strong><a href="agents/paper-hands.md">paper-hands</a></strong> · Agent<br>
+Applies changes that are already decided, on a cheaper model. If a value is missing, it stops.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="skills/paper-design/SKILL.md"><img src="images/how-paper-design-works.png" alt="How paper-design works"></a>
+<br><strong><a href="skills/paper-design/SKILL.md">paper-design</a></strong> · Skill<br>
+Starts a new screen from a clone of your master file, and takes it to code.
+</td>
+<td width="50%" valign="top">
+<a href="skills/paper-tokens/SKILL.md"><img src="images/how-paper-tokens-works.png" alt="How paper-tokens works"></a>
+<br><strong><a href="skills/paper-tokens/SKILL.md">paper-tokens</a></strong> · Skill<br>
+Compares your tokens with the file, creates the missing ones and binds values to them.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="skills/paper-docs/SKILL.md"><img src="images/how-paper-docs-works.png" alt="How paper-docs works"></a>
+<br><strong><a href="skills/paper-docs/SKILL.md">paper-docs</a></strong> · Skill<br>
+Documents tokens, components and patterns with live specimens.
+</td>
+<td width="50%" valign="top">
+<a href="skills/paper-flows/SKILL.md"><img src="images/how-paper-flows-works.png" alt="How paper-flows works"></a>
+<br><strong><a href="skills/paper-flows/SKILL.md">paper-flows</a></strong> · Skill<br>
+Documents a user flow beside its real screens.
+</td>
+</tr>
+</table>
 
 ## Install
 
