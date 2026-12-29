@@ -9,13 +9,15 @@ flows, audit for drift, and refuse to do the specific things that have broken fi
 **Most of the rules exist because a mistake cost a broken file or a lost afternoon.** That is
 the actual point of this repo. The agents are a delivery mechanism for the rules.
 
+![A screen falls apart with one touch because nothing is connected. Rebuilt by the agent, it takes the same touch and holds](images/it-holds.gif)
+
 ---
 
 ## What is in it
 
-![Three stacked layers: two agents, four skills, and your config at the base](images/01-whole-set.png)
+![Two agents, one decides and one applies. Four skills. And paper.config.md, the one file that is yours](images/whole-set.gif)
 
-Six pieces, each with its own diagram. Select one to open its page.
+Six pieces. Select one to open its page.
 
 <br>
 
@@ -23,7 +25,7 @@ Six pieces, each with its own diagram. Select one to open its page.
 <tr>
 <td width="50%" valign="top">
 <br>
-<a href="agents/paper-designer.md"><img src="images/how-paper-designer-works.png" alt="How paper-designer works"></a>
+<a href="agents/paper-designer.md"><img src="images/paper-designer.gif" alt="paper-designer: the agent moves across screens, stops where nobody decided something, asks, and finishes a screen that looks like yours"></a>
 <br><br>
 <strong><a href="agents/paper-designer.md">paper-designer</a></strong> · Agent<br>
 Designs, prototypes and audits. Fixes what the system answers, and leaves the rest for you to decide.
@@ -31,7 +33,7 @@ Designs, prototypes and audits. Fixes what the system answers, and leaves the re
 </td>
 <td width="50%" valign="top">
 <br>
-<a href="agents/paper-hands.md"><img src="images/how-paper-hands-works.png" alt="How paper-hands works"></a>
+<a href="agents/paper-hands.md"><img src="images/paper-hands.gif" alt="paper-hands: the agent repeats one decided change on twelve screens and counts them, 12 of 12"></a>
 <br><br>
 <strong><a href="agents/paper-hands.md">paper-hands</a></strong> · Agent<br>
 Applies changes that are already decided, on a cheaper model. If a value is missing, it stops.
@@ -46,7 +48,7 @@ Applies changes that are already decided, on a cheaper model. If a value is miss
 <tr>
 <td width="50%" valign="top">
 <br>
-<a href="skills/paper-design/SKILL.md"><img src="images/how-paper-design-works.png" alt="How paper-design works"></a>
+<a href="skills/paper-design/SKILL.md"><img src="images/paper-design.gif" alt="paper-design: the agent copies your file, places your components one by one and keeps your tokens"></a>
 <br><br>
 <strong><a href="skills/paper-design/SKILL.md">paper-design</a></strong> · Skill<br>
 Starts a new screen from a clone of your master file, and takes it to code.
@@ -54,7 +56,7 @@ Starts a new screen from a clone of your master file, and takes it to code.
 </td>
 <td width="50%" valign="top">
 <br>
-<a href="skills/paper-tokens/SKILL.md"><img src="images/how-paper-tokens-works.png" alt="How paper-tokens works"></a>
+<a href="skills/paper-tokens/SKILL.md"><img src="images/paper-tokens.gif" alt="paper-tokens: the values fill an empty set, then the accent color goes from theme.css to the Theme panel"></a>
 <br><br>
 <strong><a href="skills/paper-tokens/SKILL.md">paper-tokens</a></strong> · Skill<br>
 Compares your tokens with the file, creates the missing ones and binds values to them.
@@ -69,7 +71,7 @@ Compares your tokens with the file, creates the missing ones and binds values to
 <tr>
 <td width="50%" valign="top">
 <br>
-<a href="skills/paper-docs/SKILL.md"><img src="images/how-paper-docs-works.png" alt="How paper-docs works"></a>
+<a href="skills/paper-docs/SKILL.md"><img src="images/paper-docs.gif" alt="paper-docs: a pattern gets its entry: every state drawn, then its rules, tokens and components"></a>
 <br><br>
 <strong><a href="skills/paper-docs/SKILL.md">paper-docs</a></strong> · Skill<br>
 Documents tokens, components and patterns with live specimens.
@@ -77,7 +79,7 @@ Documents tokens, components and patterns with live specimens.
 </td>
 <td width="50%" valign="top">
 <br>
-<a href="skills/paper-flows/SKILL.md"><img src="images/how-paper-flows-works.png" alt="How paper-flows works"></a>
+<a href="skills/paper-flows/SKILL.md"><img src="images/paper-flows.gif" alt="paper-flows: the screens of a flow come out in order. The last one is an empty frame that says Not decided"></a>
 <br><br>
 <strong><a href="skills/paper-flows/SKILL.md">paper-flows</a></strong> · Skill<br>
 Documents a user flow beside its real screens.
@@ -117,7 +119,7 @@ Say "paper designer", share an `app.paper.design` URL, or ask for what you need:
 
 ## Decide, then execute
 
-![paper-designer passes a five-line brief to paper-hands, which applies it to twelve cards](images/05-decide-and-apply.png)
+![You decide a change once. paper-hands repeats it on twelve screens](images/decide-once.gif)
 
 Designing a screen takes judgement. Applying a decided change to forty nodes does not. So there are
 two agents:
@@ -140,7 +142,7 @@ Most are here because of something specific that went wrong.
 
 ### Never draw an icon path from memory
 
-![A library bell icon, one redrawn from memory, and both overlaid to show the difference](images/04-real-or-remembered.png)
+![An agent draws a bell from memory. The line misses the outline of the real icon](images/from-memory.gif)
 
 Invented glyphs shipped twice. A path written from memory has the right silhouette and the
 wrong geometry: the curve is off, the stroke does not align to the grid. Fine at a glance,
@@ -158,7 +160,7 @@ Read the node first. Carry every property you are not deliberately changing.
 
 ### Never modify originals
 
-![A master file and three copies: a new layout, an empty state and a dark theme](images/02-clone-the-master.png)
+![A copy lifts off the file. The original stays where it was](images/start-from-a-copy.gif)
 
 Duplicate first, edit the copy, and only touch ids from the duplication map. Originals
 surviving a session untouched is a success metric, not a nicety.
@@ -171,7 +173,7 @@ confidence. I have done this.
 
 ### Use the tokens that exist, never invent a parallel set
 
-![Two identical cards. After the radius token changes, the bound card follows and the typed one does not](images/03-bound-or-typed.png)
+![Two identical cards. The radius token changes: the bound card follows and the typed one stays behind](images/bound-or-typed.gif)
 
 Read the token set before creating anything. If a value already has a token, bind to it under
 its existing name, even if you would have named it differently.
@@ -206,7 +208,7 @@ reloading, not a fourth attempt. One manual step beats three automatic retries.
 
 ### Capture the smallest node that answers the question
 
-![Average size of a full artboard, a section, a card and the computed styles](images/06-what-a-look-costs.png)
+![Average size: full artboard 400 to 614 KB, a section 80 KB, a single card 35 KB, the value read 0.9 KB](images/what-a-look-costs.gif)
 
 Screenshots are the single largest cost in a Paper session, and the expensive part is not how
 many you take, it is how big the thing you capture is.
@@ -227,7 +229,7 @@ The numbers and the wrong turns are in [`MEASURING.md`](MEASURING.md).
 
 ### Review markers stay outside the screen
 
-![A flow document beside three screens, with a notes strip under each and one gap marked](images/07-flow-on-the-canvas.png)
+![A Review pill moves from the screen to the space beside it, with a note: the copy on this screen is made up](images/review-marker.gif)
 
 Invented copy or data needs a flag, but a "Review" pill drawn inside a screen reads as UI, and
 people take it for a bug or a real tag. It goes in a note beside the artboard.

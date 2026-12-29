@@ -5,7 +5,7 @@ description: Create your design tokens in a Paper file from your own source of t
 
 # Tokens in Paper
 
-![How it works: compare your source with the file. Matching tokens are left alone, different ones are asked about, missing ones are created. Then layers are bound](../../images/how-paper-tokens-works.png)
+![The values fill an empty set, then the accent color goes from theme.css to the Theme panel](../../images/paper-tokens.gif)
 
 A new Paper file that is not a clone starts with an empty Theme panel. This skill fills it from
 your source of truth and defines how values bind to it, so that changing a token changes the
